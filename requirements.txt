@@ -1,0 +1,5 @@
+flask
+requests
+groq
+gunicorn
+python-dotenv
