@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 from groq import Groq
 from dotenv import load_dotenv
 
+
 load_dotenv()
 
 
@@ -236,5 +237,9 @@ Potential saving: ₹{ctx['saveable']} ({ctx['drop_percent']}%)"""
     summary = data['choices'][0]['message']['content']
     return jsonify({"summary": summary})
 
+
+port = int(os.environ.get("PORT", 5000))
+
+
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=port)
